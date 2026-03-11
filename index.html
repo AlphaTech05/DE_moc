@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="N satish kumar">
+    <title>DATA_ENGINEER_AI | ALPHA TECH SOURCES</title>
+    
+    <!-- Favicon / Icon -->
+    <link rel="icon" type="image/jpeg" href="https://image2url.com/r2/default/images/1773222174296-bddbf4fc-5f20-42ec-a1e8-3b733b4c940f.jpeg">
+
+    <style>
+        :root { 
+            --de-blue: #0ea5e9; 
+            --de-green: #10b981; 
+            --bg: #020617; 
+            --card: #0f172a;
+            --text: #f8fafc;
+        }
+        
+        body { 
+            margin: 0; background: var(--bg); color: var(--text); 
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            display: flex; flex-direction: column; min-height: 100vh;
+        }
+
+        /* Header */
+        header { 
+            height: 70px; display: flex; align-items: center; justify-content: space-between; 
+            padding: 0 40px; border-bottom: 2px solid var(--de-blue); background: rgba(0,0,0,0.9);
+            backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 100;
+        }
+
+        .logo-area { display: flex; align-items: center; gap: 12px; }
+        .logo-img { width: 45px; height: 45px; border-radius: 50%; border: 2px solid var(--de-green); object-fit: cover; }
+
+        .timer { font-family: 'Courier New', monospace; color: #f43f5e; font-size: 1.6rem; font-weight: bold; }
+
+        /* Main Container */
+        .container { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 20px; }
+
+        .stage { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; width: 95%; max-width: 1200px; margin-top: 10px; }
+
+        .box { 
+            background: var(--card); border: 1px solid #1e293b; border-radius: 20px; 
+            height: 380px; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            overflow: hidden; transition: 0.4s;
+        }
+
+        .active-box { border-color: var(--de-blue); box-shadow: 0 0 30px rgba(14, 165, 233, 0.2); }
+
+        video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); border-radius: 20px; }
+
+        /* AI Avatar */
+        .ai-avatar-container { position: relative; width: 160px; height: 160px; }
+        .ai-img { 
+            width: 100%; height: 100%; border-radius: 50%; object-fit: cover; 
+            border: 4px solid var(--de-blue); transition: 0.3s;
+        }
+
+        /* Talk Animation */
+        .talking { animation: ai-glow 1.5s infinite; border-color: var(--de-green) !important; }
+        @keyframes ai-glow {
+            0% { transform: scale(1); box-shadow: 0 0 0px var(--de-blue); }
+            50% { transform: scale(1.05); box-shadow: 0 0 40px rgba(16, 185, 129, 0.4); }
+            100% { transform: scale(1); box-shadow: 0 0 0px var(--de-blue); }
+        }
+
+        /* Transcription Area */
+        .transcript-wrap {
+            width: 90%; max-width: 1000px; margin-top: 25px; background: #000;
+            padding: 20px; border-radius: 12px; border-left: 6px solid var(--de-blue); 
+            min-height: 60px; font-size: 1.1rem; line-height: 1.5;
+        }
+
+        .controls { margin-top: 20px; display: flex; gap: 15px; }
+        .btn {
+            padding: 12px 35px; border-radius: 10px; border: none; font-weight: 700; cursor: pointer;
+            background: linear-gradient(135deg, var(--de-blue), #0369a1); color: white; font-size: 1rem; transition: 0.3s;
+            text-transform: uppercase;
+        }
+        .btn:hover { filter: brightness(1.2); transform: translateY(-2px); }
+
+        /* Footer */
+        footer {
+            text-align: center; padding: 20px; background: #000; border-top: 1px solid #1e293b;
+            color: #64748b; font-size: 0.9rem; letter-spacing: 1px;
+        }
+
+        /* Performance Report */
+        #results-screen {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #000; z-index: 2000; overflow-y: auto; padding: 40px 20px;
+        }
+        .report-card { max-width: 950px; margin: 0 auto; background: var(--card); padding: 30px; border-radius: 20px; border: 1px solid #1e293b; }
+        .score-val { font-size: 3rem; text-align: center; color: var(--de-green); font-weight: 900; margin-bottom: 30px; }
+        .q-item { margin-bottom: 30px; padding-bottom: 20px; border-bottom: 1px solid #1e293b; }
+        .ans-best { color: #10b981; background: rgba(16, 185, 129, 0.05); padding: 12px; border-radius: 8px; margin-top: 10px; display: block; border-left: 4px solid #10b981; font-size: 0.95rem; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo-area">
+        <img src="https://image2url.com/r2/default/images/1773222174296-bddbf4fc-5f20-42ec-a1e8-3b733b4c940f.jpeg" class="logo-img" alt="DE Logo">
+        <div style="font-weight:900;">ALPHA TECH <span style="color:var(--de-blue)">SOURCES</span></div>
+    </div>
+    <div class="timer" id="timer">10:00</div>
+</header>
+
+<div class="container">
+    <div class="stage">
+        <div class="box active-box">
+            <div class="ai-avatar-container">
+                <img src="https://image2url.com/r2/default/images/1773222174296-bddbf4fc-5f20-42ec-a1e8-3b733b4c940f.jpeg" class="ai-img" id="ai-avatar">
+            </div>
+            <h3 id="ai-status" style="margin-top:15px; color: var(--de-blue);">PIPELINE READY</h3>
+        </div>
+        <div class="box">
+            <video id="user-vid" autoplay playsinline muted></video>
+        </div>
+    </div>
+
+    <div class="transcript-wrap" id="transcript">
+        Data Engineering Virtual Assessment Initialized. Click "Initialize Interview" to start.
+    </div>
+
+    <div class="controls">
+        <button class="btn" id="init-btn" onclick="startInterview()">Initialize Interview</button>
+        <button class="btn" id="next-btn" onclick="nextStep()" style="display:none">Submit Answer</button>
+    </div>
+</div>
+
+<footer>
+    © 2026 ALPHA TECH SOURCES KADAPA | Designed by N satish kumar
+</footer>
+
+<!-- RESULTS SCREEN -->
+<div id="results-screen">
+    <div class="report-card">
+        <h1 style="text-align:center;">Data Engineering Technical Feedback</h1>
+        <div class="score-val" id="score-display">Processing Performance...</div>
+        <div id="report-body"></div>
+        <button class="btn" onclick="location.reload()" style="display:block; margin: 30px auto;">Retake Interview</button>
+    </div>
+</div>
+
+<script>
+    // --- 35 DATA ENGINEERING QUESTIONS ---
+    const bank = [
+        { q: "What is the difference between ETL and ELT?", best: "ETL (Extract, Transform, Load) transforms data before loading it into the warehouse; ELT (Extract, Load, Transform) loads raw data first and uses the power of the cloud warehouse (e.g., Snowflake) to transform." },
+        { q: "What is the difference between a Data Warehouse and a Data Lake?", best: "A Data Warehouse stores structured, processed data for reporting. A Data Lake stores raw, unstructured, or semi-structured data at a larger scale." },
+        { q: "Explain the Star Schema vs Snowflake Schema in Data Modeling.", best: "Star Schema has a central fact table connected to flat dimension tables. Snowflake Schema normalizes dimension tables into multiple related tables, reducing redundancy but increasing join complexity." },
+        { q: "What is Apache Spark and why is it used in Data Engineering?", best: "Spark is a distributed computing framework that processes large-scale data in-memory, making it significantly faster than traditional MapReduce." },
+        { q: "Explain the CAP Theorem in the context of Big Data.", best: "It states that a distributed system can only provide two out of three guarantees: Consistency, Availability, and Partition Tolerance." },
+        { q: "What is the difference between batch processing and stream processing?", best: "Batch processing handles large blocks of data at scheduled intervals (e.g., daily). Stream processing handles data in real-time as it arrives (e.g., Kafka, Flink)." },
+        { q: "What is a 'SCD' (Slowly Changing Dimension)?", best: "SCDs are techniques to manage how dimension data changes over time. Type 1 overwrites data, Type 2 adds a new row with a version/date, and Type 3 adds a new column." },
+        { q: "Explain the difference between Row-oriented vs Columnar storage formats.", best: "Row-oriented (CSV, JSON) is better for transactional tasks. Columnar (Parquet, Avro) is optimized for analytical queries (OLAP) as it allows reading only necessary columns." },
+        { q: "What is Apache Airflow and how does it use DAGs?", best: "Airflow is an orchestration tool. A DAG (Directed Acyclic Graph) represents the workflow as a series of tasks with defined dependencies and execution order." },
+        { q: "What is data partitioning in a Data Lake?", best: "Partitioning involves dividing a large dataset into smaller, manageable parts based on a column (like 'date' or 'region') to improve query performance by skipping irrelevant data." },
+        { q: "Explain the difference between Hadoop HDFS and S3.", best: "HDFS is a distributed file system designed for local storage across a cluster. S3 is a cloud-based object storage service that is highly scalable and detached from compute." },
+        { q: "What is a Fact table and a Dimension table?", best: "A Fact table contains quantitative metrics (e.g., sales amount). A Dimension table contains descriptive attributes (e.g., product name, date, location)." },
+        { q: "What is 'Data Lineage'?", best: "The process of tracking data from its origin to its destination, including all transformations applied, ensuring transparency and trust." },
+        { q: "Explain the role of Kafka in a data pipeline.", best: "Kafka acts as a distributed messaging queue or event streaming platform that de-couples data producers from consumers, allowing for high-throughput stream processing." },
+        { q: "What is the difference between a Clustered and Non-Clustered index?", best: "A Clustered index defines the physical order of data on disk. A Non-Clustered index creates a separate structure (like a pointer) to locate data." },
+        { q: "What is 'Data Sharding'?", best: "Sharding is a horizontal partitioning technique where data is split across multiple database instances to distribute the load." },
+        { q: "Explain 'Idempotency' in data pipelines.", best: "A pipeline is idempotent if running it multiple times with the same input produces the same output without creating duplicate or corrupt data." },
+        { q: "What is the purpose of a 'Staging Area' in ETL?", best: "It is an intermediate storage area used to clean, validate, and prepare data before it is finally moved into the production Data Warehouse." },
+        { q: "What is Apache Hive?", best: "A data warehouse software project built on top of Hadoop for providing data query and analysis using a SQL-like interface called HiveQL." },
+        { q: "Explain the difference between Parquet and Avro file formats.", best: "Parquet is columnar (optimized for read-heavy analytics). Avro is row-based (optimized for write-heavy, schema-evolution-friendly processes)." },
+        { q: "What is 'Data Skew' in Spark?", best: "Data skew happens when data is not evenly distributed across partitions, causing some Spark workers to work much harder than others, slowing down the job." },
+        { q: "What is a 'Medallion Architecture' (Bronze, Silver, Gold)?", best: "A data design pattern in Data Lakes. Bronze is raw data, Silver is cleaned/filtered data, and Gold is business-ready aggregated data." },
+        { q: "Explain ACID vs BASE properties.", best: "ACID (Relational) ensures strict reliability. BASE (NoSQL) prioritizes 'Basically Available, Soft state, and Eventual consistency'." },
+        { q: "What is a 'Broadcast Join' in Spark?", best: "A join strategy where a small table is sent to all worker nodes to avoid large-scale data shuffling across the network." },
+        { q: "How do you handle schema evolution in a data pipeline?", best: "By using file formats like Avro or Delta Lake, which allow adding or changing columns without breaking existing data processing jobs." },
+        { q: "What is 'Backfilling' in data engineering?", best: "The process of running data pipelines for historical dates to populate data that was missed or needs to be recalculated." },
+        { q: "Explain the concept of 'Data Governance'.", best: "A collection of processes and standards that ensure data is secure, private, accurate, and usable across an organization." },
+        { q: "What is the difference between Primary Key and Surrogate Key?", best: "A Primary Key is a natural unique identifier from the data. A Surrogate Key is a system-generated unique ID (like an auto-incrementing integer)." },
+        { q: "What is 'Pushdown Optimization'?", best: "A technique where transformations are pushed 'down' to the source database rather than bringing all data into the ETL tool, reducing data transfer." },
+        { q: "What is a 'Window Function' in SQL?", best: "Functions like RANK() or SUM() OVER() that perform calculations across a set of rows related to the current row without collapsing them into a single output." },
+        { q: "Explain the role of a 'Schema Registry'.", best: "A centralized service that stores and manages schemas for data moving through a system like Kafka, ensuring producers and consumers stay in sync." },
+        { q: "What is 'Change Data Capture' (CDC)?", best: "A set of software patterns used to determine and track data that has changed so that action can be taken using the changed data (e.g., syncing a DB to a Warehouse)." },
+        { q: "What is Apache Flink?", best: "A framework and distributed processing engine for stateful computations over data streams." },
+        { q: "What is the 'Lambda Architecture'?", best: "A data processing architecture designed to handle massive quantities of data by taking advantage of both batch and stream-processing methods." }
+    ];
+
+    const intro = { q: "Welcome to ALPHA TECH SOURCES. I am your Data Engineering interviewer. Please provide a detailed self-introduction and summarize your experience with data pipelines, cloud warehouses, and big data tools.", best: "Include your name, academic background, key projects (e.g., building ETL pipelines or using Spark), and mention your proficiency with SQL, Python, and cloud platforms like AWS/Azure." };
+
+    let sessionQs = [];
+    let currentIdx = 0;
+    let log = [];
+    let timeLeft = 600;
+    let timer;
+    let recognition;
+    let synth = window.speechSynthesis;
+    let femaleVoice = null;
+
+    // --- SETUP ---
+    function setVoice() {
+        const voices = synth.getVoices();
+        femaleVoice = voices.find(v => v.name.includes('Female') || v.name.includes('Google UK English Female') || v.name.includes('Zira') || v.name.includes('Samantha'));
+    }
+    if (speechSynthesis.onvoiceschanged !== undefined) speechSynthesis.onvoiceschanged = setVoice;
+
+    async function startInterview() {
+        const random9 = [...bank].sort(() => 0.5 - Math.random()).slice(0, 9);
+        sessionQs = [intro, ...random9];
+
+        document.getElementById('init-btn').style.display = 'none';
+        document.getElementById('next-btn').style.display = 'block';
+
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+            document.getElementById('user-vid').srcObject = stream;
+        } catch(e) { console.log("Cam error"); }
+
+        startTimer();
+        initRec();
+        ask();
+    }
+
+    function startTimer() {
+        timer = setInterval(() => {
+            timeLeft--;
+            let m = Math.floor(timeLeft / 60);
+            let s = timeLeft % 60;
+            document.getElementById('timer').innerText = `${m}:${s < 10 ? '0' : ''}${s}`;
+            if (timeLeft <= 0) finish();
+        }, 1000);
+    }
+
+    function ask() {
+        if (currentIdx >= sessionQs.length) { finish(); return; }
+        const text = sessionQs[currentIdx].q;
+        updateUI("AI", text);
+
+        const msg = new SpeechSynthesisUtterance(text);
+        if (femaleVoice) msg.voice = femaleVoice;
+        msg.pitch = 1.05;
+
+        msg.onstart = () => {
+            document.getElementById('ai-avatar').classList.add('talking');
+            document.getElementById('ai-status').innerText = "AI PROCESSING...";
+        };
+        msg.onend = () => {
+            document.getElementById('ai-avatar').classList.remove('talking');
+            document.getElementById('ai-status').innerText = "LISTENING...";
+            try { recognition.start(); } catch(e) {}
+        };
+        synth.speak(msg);
+    }
+
+    function initRec() {
+        const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+        recognition = new SpeechRec();
+        recognition.continuous = true;
+        recognition.interimResults = true;
+
+        recognition.onresult = (e) => {
+            let str = "";
+            for (let i = e.resultIndex; i < e.results.length; i++) str += e.results[i][0].transcript;
+            document.getElementById('transcript').innerHTML = `<strong>YOU:</strong> ${str}`;
+            log[currentIdx] = { q: sessionQs[currentIdx].q, ans: str, best: sessionQs[currentIdx].best };
+        };
+    }
+
+    function nextStep() {
+        recognition.stop();
+        if(!log[currentIdx]) log[currentIdx] = { q: sessionQs[currentIdx].q, ans: "(No Response)", best: sessionQs[currentIdx].best };
+        currentIdx++;
+        setTimeout(ask, 600);
+    }
+
+    function updateUI(role, text) { document.getElementById('transcript').innerHTML = `<strong>${role}:</strong> ${text}`; }
+
+    function finish() {
+        clearInterval(timer);
+        synth.cancel();
+        document.getElementById('results-screen').style.display = 'block';
+        const body = document.getElementById('report-body');
+        let totalWords = 0;
+
+        log.forEach(item => {
+            totalWords += (item.ans || "").split(" ").length;
+            body.innerHTML += `
+                <div class="q-item">
+                    <strong style="color:var(--de-blue)">Question: ${item.q}</strong>
+                    <div style="margin: 8px 0; color: #94a3b8;"><em>Your Response:</em> ${item.ans}</div>
+                    <div class="ans-best"><strong>DE Engineering Standard:</strong><br>${item.best}</div>
+                </div>
+            `;
+        });
+        let score = Math.min(Math.floor((totalWords / 250) * 100), 100);
+        document.getElementById('score-display').innerText = totalWords < 50 ? "Insufficient Data" : score + "% Pipeline Maturity";
+    }
+
+    setVoice();
+</script>
+</body>
+</html>
